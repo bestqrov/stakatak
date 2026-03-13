@@ -60,7 +60,7 @@ function UserModal({ user, onSave, onClose }: {
 }) {
   const isEdit = !!user;
   const [form, setForm] = useState<User>(user ?? {
-    id: '', nom: '', login: '', email: '', role: 'Secrétaire', actif: true, password: '',
+    id: Date.now(), nom: '', login: '', email: '', role: 'Secrétaire', actif: true, password: '',
   });
   const [confirm, setConfirm] = useState('');
   const [err, setErr] = useState('');
@@ -343,13 +343,6 @@ export default function UtilisateursPage() {
         </div>
       </div>
 
-      {/* API error */}
-      {apiErr && (
-        <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-2xl px-5 py-3 text-sm font-semibold shadow-sm">
-          <AlertCircle className="w-4 h-4 flex-shrink-0" /> {apiErr}
-        </div>
-      )}
-
       {/* Flash */}
       {success && (
         <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl px-5 py-3 text-sm font-semibold shadow-sm">
@@ -358,11 +351,6 @@ export default function UtilisateursPage() {
       )}
 
       {/* User list */}
-      {loading ? (
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-6 h-6 animate-spin text-violet-500" />
-        </div>
-      ) : (
       <div className="space-y-3">
         {users.map(u => {
           const meta = ROLE_META[u.role];
@@ -444,7 +432,6 @@ export default function UtilisateursPage() {
           </button>
         ))}
       </div>
-      )}
 
       {/* Create / Edit modal */}
       {modal && (
